@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { BasePage } from "../base/base";
 import { SAUCE_DEMO_PRODUCTS } from "../../constants";
+import { config } from "../../../config/environments";
 import { logger } from "../../../config/logging";
 
 export class SauceDemoPage extends BasePage {
@@ -21,7 +22,9 @@ export class SauceDemoPage extends BasePage {
 		await this.page.locator('[data-test="username"]').click();
 		await this.page.locator('[data-test="username"]').fill("standard_user");
 		await this.page.locator('[data-test="password"]').click();
-		await this.page.locator('[data-test="password"]').fill("secret_sauce");
+		await this.page
+			.locator('[data-test="password"]')
+			.fill(config.SAUCE_PASSWORD);
 		await this.page.locator('[data-test="login-button"]').click();
 		await expect(this.page.getByText("Swag Labs")).toBeVisible();
 		await expect(this.page.locator('[data-test="title"]')).toBeVisible();

@@ -21,7 +21,7 @@ spec -> fixture -> page object -> SauceDemo
   +-> reports, logs, screenshots
 ```
 
-A missing required variable stops the run before any test starts.
+A missing or wrong setting stops the run before any test starts.
 
 ## What goes where
 
