@@ -4,7 +4,7 @@ A robust Playwright-based testing framework for web application automation and e
 
 ## Description
 
-This framework provides a structured approach to writing and executing Playwright tests with support for multiple environments, comprehensive logging, and advanced reporting capabilities. It includes example test suites for TodoMVC application and UI basics.
+This framework provides a structured approach to writing and executing Playwright tests with support for multiple environments, comprehensive logging, and advanced reporting capabilities. It targets the [SauceDemo](https://www.saucedemo.com) e-commerce application.
 
 ## Features
 
@@ -27,7 +27,7 @@ This framework provides a structured approach to writing and executing Playwrigh
 
    ```bash
    git clone <repository-url>
-   cd pl-learning
+   cd playwright-framework
    ```
 
 2. Install dependencies:
@@ -36,8 +36,8 @@ This framework provides a structured approach to writing and executing Playwrigh
    npm install
    ```
 
-3. Set up environment variables (optional):
-   Create a `.env` file in the root directory with your configuration.
+3. Set up environment variables (required):
+   Copy `.env.sample` to `.env` and fill it in. `CRYPTO_SECRET` must be at least 32 characters.
 
 ## Usage
 
@@ -83,8 +83,7 @@ npm run test:tag "@tagname"
 
 ### Test Suites
 
-- **TodoMVC Tests**: Comprehensive tests for TodoMVC application functionality
-- **UI Basics Tests**: Fundamental UI interaction tests covering forms, dropdowns, and navigation
+- **SauceDemo Tests** (`src/tests/saucedemo`, tag `@saucedemo`): login session reuse and product listing checks
 
 ## Configuration
 

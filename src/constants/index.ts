@@ -13,14 +13,7 @@ export const REQUIRED_ENVS: string[] = [
 	"EXPECT_TIMEOUT",
 	"ACTION_TIMEOUT",
 	"NAV_TIMEOUT",
-	"RESTFUL_API_BASE_URL",
 	"CRYPTO_SECRET",
-];
-
-export const TODO_ITEMS = [
-	"buy some cheese",
-	"feed the cat",
-	"book a doctors appointment",
 ];
 
 export const SAUCE_DEMO_PRODUCTS = [

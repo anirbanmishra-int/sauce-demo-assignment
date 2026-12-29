@@ -45,10 +45,7 @@ jobs:
       ACTION_TIMEOUT: ${{secrets.ACTION_TIMEOUT}}
       NAV_TIMEOUT: ${{secrets.NAV_TIMEOUT}}
       GLOBAL_TIMEOUT: ${{secrets.GLOBAL_TIMEOUT}}
-      RESTFUL_API_BASE_URL: ${{secrets.RESTFUL_API_BASE_URL}}
       CRYPTO_SECRET: ${{secrets.CRYPTO_SECRET}}
-      RB_USERNAME: ${{secrets.RB_USERNAME}}
-      RB_PASSWORD: ${{secrets.RB_PASSWORD}}
 
     steps:
       # ── Setup ──────────────────────────────────────────────────────────────

@@ -27,20 +27,21 @@ export class SauceDemoPage extends BasePage {
 		await expect(this.page.locator('[data-test="title"]')).toBeVisible();
 	}
 	async verifyAllProducts() {
-		const noOfProducts = await this.page
-			.locator('[data-test="inventory-item"]')
-			.count();
-		expect(noOfProducts === SAUCE_DEMO_PRODUCTS.length, "Count didn't match");
+		const noOfProducts = SAUCE_DEMO_PRODUCTS.length;
+		await expect(
+			this.page.locator('[data-test="inventory-item"]'),
+			"Product count should match",
+		).toHaveCount(noOfProducts);
 
 		for (let i = 0; i < noOfProducts; i++) {
 			const { imgId, price, title } = SAUCE_DEMO_PRODUCTS[i];
 			await expect(
 				this.page.locator('[data-test="inventory-item"]').nth(i),
 			).toBeVisible();
-			expect(
+			await expect(
 				this.page.locator('[data-test="inventory-item-name"]').nth(i),
 			).toHaveText(title);
-			expect(
+			await expect(
 				this.page.locator('[data-test="inventory-item-price"]').nth(i),
 			).toHaveText(price);
 			expect(
@@ -49,10 +50,10 @@ export class SauceDemoPage extends BasePage {
 					.nth(i)
 					.getAttribute("data-test"),
 			).toBe(imgId);
-			this.takeScreenshot();
-			logger.info(`Element ${i} - Title - ${price}`);
-			logger.info(`Element ${i} - Price - ${title}`);
-			logger.info(`Element ${i} - Price - ${imgId}`);
+			await this.takeScreenshot();
+			logger.info(`Element ${i} - Title - ${title}`);
+			logger.info(`Element ${i} - Price - ${price}`);
+			logger.info(`Element ${i} - Image - ${imgId}`);
 		}
 	}
 }
