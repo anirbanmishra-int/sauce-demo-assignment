@@ -21,10 +21,13 @@ Read the matching guide before you start, and follow it:
 | Report or review a bug                                | `docs/qa/bug-report-template.md`   |
 | Finish or review a change                             | `docs/qa/code-review-checklist.md` |
 | Choose a user, browser or setting                     | `docs/qa/test-environments.md`     |
+| Create a branch or commit                             | `docs/guides/git-workflow.md`      |
+| Raise or merge a pull request                         | `docs/guides/pull-requests.md`     |
 
 ## Rules
 
-- **Always ask the user before `git commit` or `git push`.** Show what will be committed and the message, then wait for a yes. Approval covers that one commit only.
+- **Never commit or push directly to `main`.** Create a branch and use a pull request.
+- **Always ask the user before `git commit`, `git push`, or opening or merging a pull request.** Show what will be committed and the message, then wait for a yes. Approval covers that one commit only.
 - Never read, print or edit `.env`. Use `.env.sample` for variable names; ask the user to change values.
 - A test that fails because of a real site defect is a finding. Report it; do not loosen the assertion or skip it to get a green run.
 - SauceDemo has no coupon feature. Coupon tests run against a mock, and every report must say so.
