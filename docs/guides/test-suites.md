@@ -23,14 +23,14 @@ Titles use `TC number | Test case name` ([coding-style.md](coding-style.md)).
 
 Give each test a suite tag and an area tag. Add a type tag only if it helps someone run that group.
 
-| Kind   | Tags                                                               |
-| ------ | ------------------------------------------------------------------ |
-| Site   | `@saucedemo`, on every `describe`                                  |
-| Suite  | `@smoke`, `@regression`                                            |
-| Area   | `@login`, `@products`, `@sorting`, `@cart`, `@checkout`, `@logout` |
-| Type   | `@security`, `@ui`, `@mobile`, `@api`                              |
-| Status | `@known-defect`: fails because of a reported site defect           |
-| Source | `@mock`: runs against a mock, not the real site                    |
+| Kind   | Tags                                                                          |
+| ------ | ----------------------------------------------------------------------------- |
+| Site   | `@saucedemo`, on every `describe` that tests the real site                    |
+| Suite  | `@smoke`, `@regression`                                                       |
+| Area   | `@login`, `@products`, `@sorting`, `@cart`, `@checkout`, `@logout`, `@coupon` |
+| Type   | `@security`, `@ui`, `@mobile`, `@api`                                         |
+| Status | `@known-defect`: fails because of a reported site defect                      |
+| Source | `@mock`: runs against a mock, not the real site                               |
 
 Before creating a new tag, check that none of these fit. If you add one, add it to this table.
 

@@ -32,6 +32,7 @@ A missing required variable stops the run before any test starts.
 | `src/pages/base/`      | Code shared by every page           | Anything for a single page  |
 | `src/fixtures/`        | Creating page objects, shared setup | Assertions about a feature  |
 | `src/constants/`       | Products, messages, checkout data   | Secrets                     |
+| `src/mocks/<feature>/` | Local mocks, and nothing else       | Tests, real site behaviour  |
 | `src/utils/helpers/`   | Functions that do not need a page   | Playwright locators         |
 | `config/environments/` | URLs, timeouts, environment choice  | Test data                   |
 | `types/`               | Types used in more than one place   | Types used in only one file |
@@ -73,3 +74,5 @@ Use one page object per SauceDemo page:
 ## Mocks
 
 Test the real site whenever possible. If a feature or service is not available and has to be mocked, keep the mock and its tests in their own folder, tag the tests `@mock`, and say so in every report.
+
+The coupon mock in `src/mocks/coupon/` is an example. SauceDemo has no coupon feature, so its rules are assumptions. The `couponPage` fixture starts it only for tests that need it.

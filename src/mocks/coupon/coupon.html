@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Coupon mock</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				max-width: 520px;
+				margin: 24px auto;
+			}
+			.banner {
+				background: #ffe08a;
+				padding: 12px;
+				font-weight: bold;
+			}
+			.row {
+				display: flex;
+				justify-content: space-between;
+				padding: 6px 0;
+			}
+			[hidden] {
+				display: none;
+			}
+			.success {
+				color: #176b3a;
+			}
+			.error {
+				color: #a61b1b;
+			}
+		</style>
+	</head>
+	<body>
+		<p class="banner" data-test="mock-banner">
+			MOCK: this is not SauceDemo. SauceDemo has no coupon feature.
+		</p>
+		<h1>Order summary</h1>
+		<div class="row">
+			<span data-test="item-name"></span>
+			<span data-test="item-total"></span>
+		</div>
+		<div class="row" data-test="discount-row" hidden>
+			<span>Discount</span><span data-test="discount"></span>
+		</div>
+		<div class="row"><span>Tax</span><span data-test="tax"></span></div>
+		<div class="row">
+			<strong>Final amount</strong><strong data-test="final-amount"></strong>
+		</div>
+		<form>
+			<label for="code">Coupon code</label>
+			<input id="code" data-test="coupon-code" autocomplete="off" />
+			<button data-test="apply-coupon">Apply</button>
+			<button type="button" data-test="remove-coupon" hidden>Remove</button>
+		</form>
+		<p data-test="coupon-message" role="status"></p>
+
+		<script>
+			const find = (name) => document.querySelector(`[data-test="${name}"]`);
+			const money = (cents) => `$${(cents / 100).toFixed(2)}`;
+			let cartTotal = 0;
+
+			async function showTotals(code) {
+				const response = await fetch(
+					`/mock/totals?code=${encodeURIComponent(code)}`,
+				);
+				const totals = await response.json();
+				cartTotal = totals.itemTotal / 100;
+				find("item-name").textContent = totals.itemName;
+				find("item-total").textContent = money(totals.itemTotal);
+				find("discount").textContent = `-${money(totals.discount)}`;
+				find("tax").textContent = money(totals.tax);
+				find("final-amount").textContent = money(totals.finalAmount);
+				find("discount-row").hidden = totals.discount === 0;
+				find("remove-coupon").hidden = totals.discount === 0;
+			}
+
+			function showMessage(text, type) {
+				find("coupon-message").textContent = text;
+				find("coupon-message").className = type;
+			}
+
+			document.querySelector("form").addEventListener("submit", async (e) => {
+				e.preventDefault();
+				const response = await fetch("/api/v1/coupons/validate", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						coupon_code: find("coupon-code").value,
+						cart_total: cartTotal,
+						user_id: "USR001",
+					}),
+				});
+				const result = await response.json();
+				if (!result.success) {
+					showMessage(result.message, "error");
+					return;
+				}
+				await showTotals(result.coupon_code);
+				showMessage(`Coupon ${result.coupon_code} applied`, "success");
+			});
+
+			find("remove-coupon").addEventListener("click", async () => {
+				await showTotals("");
+				find("coupon-code").value = "";
+				showMessage("Coupon removed", "success");
+			});
+
+			showTotals("");
+		</script>
+	</body>
+</html>
