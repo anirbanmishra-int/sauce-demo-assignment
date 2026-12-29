@@ -3,6 +3,7 @@
 Playwright + TypeScript tests for https://www.saucedemo.com. The brief calls the platform "ShopEase"; it is the same site.
 
 - What has to be delivered: `docs/assignment-brief.md` (original wording)
+- Source of truth: `assignment.xlsx` in the repo root (git-ignored, local only, never commit or edit it). If a requirement or assignment is unclear, or the docs seem to disagree, check the workbook and follow it. If it is still unclear, ask the user.
 - How the site really behaves, known defects, open questions: `docs/site-notes.md`
 
 Read both before writing test cases, tests or reports. Update `site-notes.md` when you confirm something new.

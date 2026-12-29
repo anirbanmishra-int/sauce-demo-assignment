@@ -183,3 +183,7 @@ auth-sessions
 # Claude Code personal files
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Original assignment workbook (kept locally only)
+/assignment.xlsx
+~$*.xlsx
