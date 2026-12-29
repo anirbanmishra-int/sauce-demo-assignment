@@ -179,3 +179,7 @@ ortoni-report
 custom-report
 auth-sessions
 .vscode
+
+# Claude Code personal files
+.claude/settings.local.json
+CLAUDE.local.md
