@@ -1,0 +1,18 @@
+# SauceDemo test documentation
+
+## Guides: how to work in this repo
+
+- [Architecture](guides/architecture.md): where to start and where things go
+- [Coding style](guides/coding-style.md): locators, page objects, assertions, naming
+- [Test suites and tags](guides/test-suites.md): smoke, regression and other tags for a new scenario
+
+## QA process
+
+- [Test environments](qa/test-environments.md): site, users, settings
+- [Manual testing](qa/manual-testing.md): how to run test cases by hand
+- [Bug report and review](qa/bug-report-template.md): template, severity, review
+- [Code review checklist](qa/code-review-checklist.md): checks before a commit
+
+## Project facts
+
+- [Site notes](site-notes.md): confirmed SauceDemo behaviour and likely defects

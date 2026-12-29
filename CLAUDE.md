@@ -8,6 +8,20 @@ Playwright + TypeScript tests for https://www.saucedemo.com. The brief calls the
 
 Read both before writing test cases, tests or reports. Update `site-notes.md` when you confirm something new.
 
+## Guides
+
+Read the matching guide before you start, and follow it:
+
+| Before you                                            | Read                               |
+| ----------------------------------------------------- | ---------------------------------- |
+| Add or move files, pages, fixtures                    | `docs/guides/architecture.md`      |
+| Write or change any test code                         | `docs/guides/coding-style.md`      |
+| Add a scenario or choose its tags (smoke, regression) | `docs/guides/test-suites.md`       |
+| Test by hand or write a manual test case              | `docs/qa/manual-testing.md`        |
+| Report or review a bug                                | `docs/qa/bug-report-template.md`   |
+| Finish or review a change                             | `docs/qa/code-review-checklist.md` |
+| Choose a user, browser or setting                     | `docs/qa/test-environments.md`     |
+
 ## Rules
 
 - **Always ask the user before `git commit` or `git push`.** Show what will be committed and the message, then wait for a yes. Approval covers that one commit only.
@@ -22,7 +36,7 @@ Read both before writing test cases, tests or reports. Update `site-notes.md` wh
 | Type check                | `npm run typecheck`                          |
 | Lint and format           | `npm run lint` (rewrites files)              |
 | One file, no report files | `npx playwright test <path> --reporter=list` |
-| By tag                    | `npx playwright test --grep @saucedemo`      |
+| By tag                    | `npx playwright test --grep "@saucedemo"`    |
 | All tests with reports    | `npm test`                                   |
 | List tests                | `npx playwright test --list --reporter=list` |
 
@@ -44,7 +58,7 @@ To add a page: page object, export it, fixture, add it to `mergeTests`, then the
 - Locators: `[data-test="..."]` first, then role or text. No XPath or `waitForTimeout` in new code.
 - Always `await` web-first assertions (`toHaveText`, `toHaveCount`). `expect(condition, "msg")` without a matcher checks nothing.
 - Log in with `authPage.loginIfNeeded("standard_user")` unless login itself is under test.
-- Give each `describe` a tag, and put the story ID in the test title, e.g. `US-003: sorts by price low to high`.
+- Give each `describe` a tag, and title each test `TC number | Test case name`, e.g. `TC-US003-03 | Sorts by price low to high`. Use the number from the test case workbook if there is one.
 - Tests must be independent: `fullyParallel` can be on.
 - Formatting is Prettier's: tabs, double quotes, 80 columns.
 - Commit messages: `[TYPE]: subject`, enforced by Husky. Types: FEAT FIX DOCS STYLE REFACTOR PERF TEST BUILD CI CHORE REVERT DEPS. The pre-commit hook runs lint.
