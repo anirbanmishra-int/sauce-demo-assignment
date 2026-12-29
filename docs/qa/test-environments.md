@@ -41,11 +41,13 @@ Copy `.env.sample` to `.env`. Never commit or share `.env`.
 | `QA_SPECIFIED_TIMEOUT`, `UAT_SPECIFIED_TIMEOUT`   | Time limit for each test                                    |
 | `EXPECT_TIMEOUT`, `ACTION_TIMEOUT`, `NAV_TIMEOUT` | Limits for assertions, actions and page loads               |
 | `HEADLESS`                                        | `true` hides the browser                                    |
-| `IS_LOCAL`                                        | Any value, even `false`, slows each action by 500 ms        |
+| `IS_LOCAL`                                        | `true` slows each action by 500 ms, to watch a run          |
 | `PARALLEL`, `WORKERS`, `RETRY`                    | How many tests run together, and how often a failure reruns |
+| `LOG_LEVEL`, `SUITE_DESCRIPTION`                  | Optional: log detail, and text in the Ortoni report         |
+| `SAUCE_PASSWORD`                                  | The password used to log in                                 |
 | `CRYPTO_SECRET`                                   | Encrypts saved sessions; at least 32 characters             |
 
-`URL` and `TEST_TIMEOUT` must be set, but do not control the site address or the test time limit.
+All settings except the two optional ones are required for the chosen environment. If any are missing or wrong, the run stops and lists every problem.
 
 ## CI
 

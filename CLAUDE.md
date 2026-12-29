@@ -50,8 +50,8 @@ After changing code, run the type check, lint and the affected tests.
 - `src/tests/<area>/*.spec.ts`: specs. `global.setup.ts` and `global.teardown.ts` only log.
 - `src/pages/common/*.page.ts`: page objects extending `BasePage` (`src/pages/base/base.ts`), exported from `index.ts`.
 - `src/fixtures/*.fixture.ts`: one fixture per page object, merged in `index.ts`.
-- `src/constants/index.ts`: test data and `REQUIRED_ENVS`.
-- `config/environments/`: `config` object built from `.env`.
+- `src/constants/index.ts`: test data.
+- `config/environments/`: `config` object built from `.env`. Add a new setting there, in `.env.sample` and in the workflows. A missing or wrong setting stops the run.
 
 To add a page: page object, export it, fixture, add it to `mergeTests`, then the spec.
 
@@ -69,8 +69,8 @@ To add a page: page object, export it, fixture, add it to `mergeTests`, then the
 ## Gotchas
 
 - `ENV` only distinguishes `UAT`; anything else uses the QA config. `test:dev`, `test:staging` and `test:prod` use `ENV=x` syntax, which fails in npm's default shell on Windows.
-- The per-test timeout comes from `QA_SPECIFIED_TIMEOUT` or `UAT_SPECIFIED_TIMEOUT`, not `TEST_TIMEOUT`.
-- Any non-empty `IS_LOCAL`, even `false`, counts as true and adds 500 ms `slowMo`.
+- The per-test timeout comes from `QA_SPECIFIED_TIMEOUT` or `UAT_SPECIFIED_TIMEOUT`.
+- `IS_LOCAL=true` adds 500 ms `slowMo` to each action. Use `false` for normal speed.
 - Running the default reporters, even with `--list`, overwrites the previous custom and Ortoni reports.
 - `npm run clean` deletes all reports, logs and saved sessions. Ask first if they may be execution evidence.
 - Reports, logs and `*.png`/`*.jpg` are git-ignored, so evidence for a deliverable needs a deliberate `git add -f` or a separate folder.

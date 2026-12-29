@@ -1,21 +1,3 @@
-/**
- * @description List of required environment variables for the application.
- */
-export const REQUIRED_ENVS: string[] = [
-	"IS_LOCAL",
-	"ENV",
-	"PARALLEL",
-	"HEADLESS",
-	"RETRY",
-	"WORKERS",
-	"URL",
-	"TEST_TIMEOUT",
-	"EXPECT_TIMEOUT",
-	"ACTION_TIMEOUT",
-	"NAV_TIMEOUT",
-	"CRYPTO_SECRET",
-];
-
 export const SAUCE_DEMO_PRODUCTS = [
 	{
 		title: "Sauce Labs Backpack",

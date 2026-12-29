@@ -3,6 +3,7 @@ import path from "node:path";
 import os from "node:os";
 import { AuthBasePage } from "../base/auth.base";
 import { expect } from "@playwright/test";
+import { config } from "../../../config/environments";
 import { logger } from "../../../config/logging";
 import { decrypt, encrypt } from "../../utils/helpers/encryption";
 
@@ -32,7 +33,9 @@ export class AuthPage extends AuthBasePage {
 		await this.page.locator('[data-test="username"]').click();
 		await this.page.locator('[data-test="username"]').fill(username);
 		await this.page.locator('[data-test="password"]').click();
-		await this.page.locator('[data-test="password"]').fill("secret_sauce");
+		await this.page
+			.locator('[data-test="password"]')
+			.fill(config.SAUCE_PASSWORD);
 	}
 
 	private async submitLogin(): Promise<void> {
