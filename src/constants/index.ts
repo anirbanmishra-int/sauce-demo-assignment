@@ -48,3 +48,22 @@ export const SAUCE_DEMO_PRODUCTS = [
 		imgId: "item-3-img-link",
 	},
 ];
+
+/** Coupon MOCK data. The basket is one Backpack at $29.99. */
+export const COUPON_CODES = {
+	valid: "SAVE10",
+	invalid: "INVALID99",
+	expired: "OLD10",
+};
+
+export const COUPON_MESSAGES = {
+	applied: "Coupon SAVE10 applied",
+	invalid: "Coupon code is not valid",
+	expired: "Coupon has expired",
+	removed: "Coupon removed",
+};
+
+export const COUPON_AMOUNTS = {
+	withoutCoupon: { tax: "$2.40", finalAmount: "$32.39" },
+	withCoupon: { discount: "-$3.00", tax: "$2.16", finalAmount: "$29.15" },
+};
