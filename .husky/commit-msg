@@ -1,0 +1,32 @@
+commit_msg_file="$1"
+commit_msg="$(cat "$commit_msg_file")"
+
+# Allowed types
+allowed="FEAT|FIX|DOCS|STYLE|REFACTOR|PERF|TEST|BUILD|CI|CHORE|REVERT|DEPS"
+
+# Pattern to check only the type at the beginning
+type_pattern="^\[($allowed)\]:"  
+
+# Full conventional commit pattern
+full_pattern="^\[($allowed)\]: .+"
+
+# Check for invalid type
+if ! echo "$commit_msg" | grep -qE "$type_pattern"; then
+  echo ""
+  echo "FAILED: Invalid commit type!"
+  echo "Allowed types: FEAT, FIX, DOCS, STYLE, REFACTOR, PERF, TEST, BUILD, CI, CHORE, REVERT, DEPS"
+  echo "Your commit type must be one of those."
+  echo "Example: [FEAT]: added login, [FIX]: handle null"
+  echo ""
+  exit 1
+fi
+
+# Now check full pattern
+if ! echo "$commit_msg" | grep -qE "$full_pattern"; then
+  echo ""
+  echo "FAILED: Invalid commit message format!"
+  echo "Allowed format: [type]: subject"
+  echo "Example: [FEAT]: added login, [FIX]: handle null"
+  echo ""
+  exit 1
+fi

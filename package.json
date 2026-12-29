@@ -1,0 +1,53 @@
+{
+	"name": "playwright-fmwrk",
+	"version": "1.0.0",
+	"main": "index.js",
+	"scripts": {
+		"test": "playwright test",
+		"test:dev": "ENV=dev playwright test",
+		"test:staging": "ENV=staging playwright test",
+		"test:prod": "ENV=prod playwright test",
+		"test:headed": "playwright test --headed",
+		"test:debug": "playwright test --debug",
+		"test:ui": "playwright test --ui",
+		"test:tag": "playwright test --grep",
+		"typecheck": "tsc --noEmit",
+		"clean": "ts-node scripts/clean.ts",
+		"prepare": "husky",
+		"lint": "prettier --write . --ignore-path .gitignore && eslint . --fix",
+		"commit": "npm run typecheck && npm run lint",
+		"commitlint": "commitlint --edit",
+		"report:ortoni": "npx ortoni-report show-report --dir ./ortoni-report custom-folder --file playwright.html --port 5500",
+		"report:allure": "npx allure generate ./allure-results --clean && npx allure open ./allure-report",
+		"report:html": "npx playwright show-report"
+	},
+	"keywords": [],
+	"author": {
+		"name": "Anirban Mishra",
+		"email": "anirbanmishra7005@gmail.com"
+	},
+	"license": "ISC",
+	"description": "",
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@playwright/test": "^1.59.1",
+		"@types/chance": "^1.1.7",
+		"@types/node": "^25.6.0",
+		"allure-commandline": "^2.38.1",
+		"allure-playwright": "^3.7.0",
+		"chance": "^1.1.13",
+		"dotenv": "^17.2.3",
+		"eslint": "^10.2.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-playwright": "^2.10.1",
+		"husky": "^9.1.7",
+		"ortoni-report": "^4.0.8",
+		"prettier": "^3.8.3",
+		"speakeasy": "^2.0.0",
+		"ts-node": "^10.9.2",
+		"typescript": "^6.0.2",
+		"typescript-eslint": "^8.58.2",
+		"winston": "^3.19.0",
+		"winston-daily-rotate-file": "^5.0.0"
+	}
+}
