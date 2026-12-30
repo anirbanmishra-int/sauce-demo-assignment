@@ -58,8 +58,8 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+      - name: Install Chromium
+        run: npx playwright install chromium --with-deps --only-shell
 
       # ── Run Tests (single run, all reporters configured in playwright.config.ts) ──
       - name: Run Playwright Tests
