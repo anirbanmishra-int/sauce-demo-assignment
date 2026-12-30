@@ -79,4 +79,4 @@ Merge only when:
 
 Use **Squash and merge**, so each PR becomes one commit on `main`. Keep the PR title as the commit message, then delete the branch.
 
-GitHub does not run the tests automatically on a PR. Run them yourself, or start a workflow from the Actions tab.
+GitHub checks every PR automatically: type check, lint, and the smoke and mock tests. Wait for "Pull request check" to pass. See the [pipeline guide](pipeline.md).

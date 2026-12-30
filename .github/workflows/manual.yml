@@ -1,0 +1,32 @@
+name: Manual run
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment"
+        required: true
+        default: "QA"
+        type: choice
+        options:
+          - QA
+          - UAT
+      tag:
+        description: "Tag, e.g. @coupon. Leave empty to run all tests"
+        type: string
+      test-name:
+        description: "Text from a test title, e.g. TC-COUPON-12. Used instead of the tag"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Selected tests
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      environment: ${{ inputs.environment }}
+      grep: ${{ inputs.tag }}
+      test-name: ${{ inputs.test-name }}
+    secrets: inherit

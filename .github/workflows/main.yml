@@ -1,0 +1,16 @@
+name: After merge
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: All stable tests
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      grep-invert: "@known-defect"
+    secrets: inherit

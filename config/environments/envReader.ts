@@ -69,7 +69,7 @@ export function createEnvReader(env: NodeJS.ProcessEnv) {
 				[
 					"The environment settings are not valid:",
 					...problems.map((problem) => `  - ${problem}`),
-					"Fix them in .env, or in the CI secrets. See .env.sample.",
+					"Fix them in .env, or in the GitHub variables and secrets. See .env.sample.",
 				].join("\n"),
 			);
 		},
