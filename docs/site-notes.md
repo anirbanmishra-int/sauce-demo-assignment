@@ -7,7 +7,7 @@ Observed on https://www.saucedemo.com as `standard_user` in Chrome on 2026-12-29
 - **Login errors** (all start "Epic sadface: "): wrong password or unknown user, "Username and password do not match any user in this service"; empty username, "Username is required"; empty password, "Password is required"; `locked_out_user`, "Sorry, this user has been locked out."
 - **Login input:** usernames are case-sensitive and not trimmed. Eight failed logins caused no lockout.
 - **Login guard:** opening `/inventory.html` or `/cart.html` logged out returns to `/` with "Epic sadface: You can only access '<path>' when you are logged in."
-- **Products:** 6 items, listed in `SAUCE_DEMO_PRODUCTS`. Details page: `/inventory-item.html?id=<n>`.
+- **Products:** 6 items: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Details page: `/inventory-item.html?id=<n>`.
 - **Sorting:** `az`, `za`, `lohi`, `hilo` all order correctly. Two products share the price $15.99. The sort resets to `az` after opening a product and returning.
 - **Cart:** the badge matches the item count and is absent when empty. Each product had quantity 1; no quantity control was seen.
 - **Checkout path:** `/cart.html`, `/checkout-step-one.html`, `/checkout-step-two.html`, `/checkout-complete.html`.

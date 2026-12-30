@@ -54,7 +54,10 @@ async function handle(
 		res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
 		res.end(fs.readFileSync(HTML_FILE));
 	} else if (route === "POST /api/v1/coupons/validate") {
-		const { status, body } = validateCoupon(await readJson(req));
+		// Only the mock accepts this header. It lets tests check coupon expiry.
+		const mockTime = req.headers["x-mock-time"];
+		const now = typeof mockTime === "string" ? new Date(mockTime) : new Date();
+		const { status, body } = validateCoupon(await readJson(req), now);
 		sendJson(res, status, body);
 	} else if (route === "GET /mock/totals") {
 		sendJson(res, 200, totalsFor(url.searchParams.get("code") ?? ""));

@@ -3,7 +3,7 @@
 Playwright + TypeScript tests for https://www.saucedemo.com. The brief calls the platform "ShopEase"; it is the same site.
 
 - What has to be delivered: `docs/assignment-brief.md` (original wording)
-- Source of truth: `assignment.xlsx` in the repo root (git-ignored, local only, never commit or edit it). If a requirement or assignment is unclear, or the docs seem to disagree, check the workbook and follow it. If it is still unclear, ask the user.
+- Source of truth: `deliverables/assignment.xlsx` (git-ignored, local only, never commit or edit it). If a requirement or assignment is unclear, or the docs seem to disagree, check the workbook and follow it. If it is still unclear, ask the user.
 - How the site really behaves, known defects, open questions: `docs/site-notes.md`
 
 Read both before writing test cases, tests or reports. Update `site-notes.md` when you confirm something new.
@@ -39,7 +39,7 @@ Read the matching guide before you start, and follow it:
 | Type check                | `npm run typecheck`                          |
 | Lint and format           | `npm run lint` (rewrites files)              |
 | One file, no report files | `npx playwright test <path> --reporter=list` |
-| By tag                    | `npx playwright test --grep "@saucedemo"`    |
+| By tag                    | `npx playwright test --grep "@coupon"`       |
 | All tests with reports    | `npm test`                                   |
 | List tests                | `npx playwright test --list --reporter=list` |
 
@@ -49,6 +49,7 @@ After changing code, run the type check, lint and the affected tests.
 
 - `src/tests/<area>/*.spec.ts`: specs. `global.setup.ts` and `global.teardown.ts` only log.
 - `src/pages/common/*.page.ts`: page objects extending `BasePage` (`src/pages/base/base.ts`), exported from `index.ts`.
+- `src/api/*.api.ts`: API clients, provided through fixtures.
 - `src/fixtures/*.fixture.ts`: one fixture per page object, merged in `index.ts`.
 - `src/constants/index.ts`: test data.
 - `config/environments/`: `config` object built from `.env`. Add a new setting there, in `.env.sample` and in the workflows. A missing or wrong setting stops the run.

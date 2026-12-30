@@ -7,7 +7,7 @@ How this repo is organised and where to start. For how to write the code, see [c
 1. `CLAUDE.md`: rules, commands and gotchas.
 2. `docs/site-notes.md`: how SauceDemo really behaves.
 3. [test-suites.md](test-suites.md): how tests are grouped and tagged.
-4. `src/tests/saucedemo/saucedemo.spec.ts`: follow one test through its fixture to its page object.
+4. `src/tests/coupon/coupon.spec.ts`: follow one test through its fixture to its page object.
 
 First-time setup: `npm install`, `npx playwright install`, then copy `.env.sample` to `.env` and fill it in.
 
@@ -25,17 +25,18 @@ A missing or wrong setting stops the run before any test starts.
 
 ## What goes where
 
-| Folder                 | Holds                               | Must not hold               |
-| ---------------------- | ----------------------------------- | --------------------------- |
-| `src/tests/<area>/`    | Specs: steps and assertions         | Locators, URLs, helpers     |
-| `src/pages/common/`    | Page objects: locators and actions  | Test data, business checks  |
-| `src/pages/base/`      | Code shared by every page           | Anything for a single page  |
-| `src/fixtures/`        | Creating page objects, shared setup | Assertions about a feature  |
-| `src/constants/`       | Products, messages, checkout data   | Secrets                     |
-| `src/mocks/<feature>/` | Local mocks, and nothing else       | Tests, real site behaviour  |
-| `src/utils/helpers/`   | Functions that do not need a page   | Playwright locators         |
-| `config/environments/` | URLs, timeouts, environment choice  | Test data                   |
-| `types/`               | Types used in more than one place   | Types used in only one file |
+| Folder                 | Holds                                | Must not hold               |
+| ---------------------- | ------------------------------------ | --------------------------- |
+| `src/tests/<area>/`    | Specs: steps and assertions          | Locators, URLs, helpers     |
+| `src/pages/common/`    | Page objects: locators and actions   | Test data, business checks  |
+| `src/api/`             | API clients: one method per endpoint | Assertions, test data       |
+| `src/pages/base/`      | Code shared by every page            | Anything for a single page  |
+| `src/fixtures/`        | Creating page objects, shared setup  | Assertions about a feature  |
+| `src/constants/`       | Products, messages, checkout data    | Secrets                     |
+| `src/mocks/<feature>/` | Local mocks, and nothing else        | Tests, real site behaviour  |
+| `src/utils/helpers/`   | Functions that do not need a page    | Playwright locators         |
+| `config/environments/` | URLs, timeouts, environment choice   | Test data                   |
+| `types/`               | Types used in more than one place    | Types used in only one file |
 
 ## Adding a test scenario
 
@@ -59,7 +60,7 @@ Use one page object per SauceDemo page:
 | Page                 | URL                       | Page object                         |
 | -------------------- | ------------------------- | ----------------------------------- |
 | Login                | `/`                       | `AuthPage` (exists)                 |
-| Inventory            | `/inventory.html`         | Partly in `SauceDemoPage`           |
+| Inventory            | `/inventory.html`         | Not created yet                     |
 | Product details      | `/inventory-item.html`    | Not created yet                     |
 | Cart                 | `/cart.html`              | Not created yet                     |
 | Customer information | `/checkout-step-one.html` | Not created yet                     |

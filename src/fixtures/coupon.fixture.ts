@@ -1,8 +1,10 @@
 import { test } from "@playwright/test";
+import { CouponApi } from "../api/coupon.api";
 import { startCouponMock } from "../mocks/coupon/coupon.server";
 import { CouponPage } from "../pages/common";
 
 type TestFixtures = {
+	couponApi: CouponApi;
 	couponPage: CouponPage;
 };
 
@@ -11,8 +13,9 @@ type WorkerFixtures = {
 };
 
 /**
- * @description Starts the coupon MOCK only for tests that use it, opens its
- * page, and attaches a screenshot of the final state as evidence.
+ * @description Starts the coupon MOCK only for tests that use it.
+ * couponApi sends requests to its API. couponPage opens its page, and attaches
+ * a screenshot of the final state as evidence.
  */
 export const couponPage = test.extend<TestFixtures, WorkerFixtures>({
 	couponMockUrl: [
@@ -24,6 +27,9 @@ export const couponPage = test.extend<TestFixtures, WorkerFixtures>({
 		},
 		{ scope: "worker" },
 	],
+	couponApi: async ({ request, couponMockUrl }, use) => {
+		await use(new CouponApi(request, couponMockUrl));
+	},
 	couponPage: async ({ page, couponMockUrl }, use) => {
 		const couponPage = new CouponPage(page);
 		await couponPage.navigate(couponMockUrl);

@@ -83,7 +83,7 @@ npm run test:tag "@tagname"
 
 ### Test Suites
 
-- **SauceDemo Tests** (`src/tests/saucedemo`, tag `@saucedemo`): login session reuse and product listing checks
+- **Coupon Tests** (`src/tests/coupon`, tag `@coupon`): page and API checks against a local mock, because SauceDemo has no coupon feature
 
 ## Configuration
 
