@@ -11,7 +11,7 @@ export default defineConfig({
 	/* Run tests in files in parallel */
 	fullyParallel: config.PARALLEL,
 	/* Fail the build on CI if you accidentally left test.only in the source code. */
-	// forbidOnly: !!process.env.CI,
+	forbidOnly: !!process.env.CI,
 	/* Retry on CI only */
 	retries: config.RETRY,
 	/* Opt out of parallel tests on CI. */
@@ -29,6 +29,13 @@ export default defineConfig({
 				title: "Login Test Report", // optional
 			},
 		],
+		// Marks failures on the pull request and feeds the run summary
+		...(process.env.CI
+			? ([
+					["github"],
+					["json", { outputFile: "test-results/results.json" }],
+				] as const)
+			: []),
 	],
 	expect: {
 		timeout: config.EXPECT_TIMEOUT,
@@ -43,7 +50,8 @@ export default defineConfig({
 		headless: config.HEADLESS,
 		/* Base URL to use in actions like `await page.goto('')`. */
 		baseURL: config.URL,
-		/* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+		/* Keep a trace of failed tests on CI. See https://playwright.dev/docs/trace-viewer */
+		trace: process.env.CI ? "retain-on-failure" : "off",
 		screenshot: "only-on-failure",
 		// video: {
 		//   mode: "on",

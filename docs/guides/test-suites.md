@@ -103,7 +103,7 @@ npx playwright test --grep "@cart" --reporter=list
 npx playwright test --grep "@regression" --grep-invert "@known-defect" --reporter=list
 ```
 
-The "ByTagName" GitHub Actions workflow runs any tag.
+On GitHub, the "Manual run" workflow runs any tag. See the [pipeline guide](pipeline.md) for what runs automatically.
 
 ## If a smoke test fails
 

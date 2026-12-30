@@ -51,7 +51,7 @@ All settings except the two optional ones are required for the chosen environmen
 
 ## CI
 
-The three GitHub Actions workflows in `.github/workflows/` take their settings from repository secrets.
+GitHub Actions takes `SAUCE_PASSWORD` and `CRYPTO_SECRET` from repository secrets, and the other settings from repository variables. See the [pipeline guide](../guides/pipeline.md).
 
 ## Record with every result
 

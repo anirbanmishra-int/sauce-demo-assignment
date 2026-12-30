@@ -23,6 +23,7 @@ Read the matching guide before you start, and follow it:
 | Choose a user, browser or setting                     | `docs/qa/test-environments.md`     |
 | Create a branch or commit                             | `docs/guides/git-workflow.md`      |
 | Raise or merge a pull request                         | `docs/guides/pull-requests.md`     |
+| Change a GitHub workflow or its settings              | `docs/guides/pipeline.md`          |
 
 ## Rules
 
@@ -52,7 +53,7 @@ After changing code, run the type check, lint and the affected tests.
 - `src/api/*.api.ts`: API clients, provided through fixtures.
 - `src/fixtures/*.fixture.ts`: one fixture per page object, merged in `index.ts`.
 - `src/constants/index.ts`: test data.
-- `config/environments/`: `config` object built from `.env`. Add a new setting there, in `.env.sample` and in the workflows. A missing or wrong setting stops the run.
+- `config/environments/`: `config` object built from `.env`. Add a new setting there, in `.env.sample` and in `.github/workflows/run-tests.yml`. A missing or wrong setting stops the run.
 
 To add a page: page object, export it, fixture, add it to `mergeTests`, then the spec.
 

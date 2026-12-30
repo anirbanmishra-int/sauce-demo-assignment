@@ -5,6 +5,7 @@
 - [Architecture](guides/architecture.md): where to start and where things go
 - [Coding style](guides/coding-style.md): locators, page objects, assertions, naming
 - [Test suites and tags](guides/test-suites.md): smoke, regression and other tags for a new scenario
+- [Pipeline](guides/pipeline.md): what GitHub runs, when, and what to do if it fails
 - [Git workflow](guides/git-workflow.md): branches, commits, no direct changes to `main`
 - [Pull requests](guides/pull-requests.md): format, review and merge
 

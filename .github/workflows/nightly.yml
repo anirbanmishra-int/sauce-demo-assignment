@@ -1,0 +1,18 @@
+name: Nightly regression
+
+on:
+  schedule:
+    # 20:47 UTC, which is 02:17 in India
+    - cron: "47 20 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Regression
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      grep: "@regression"
+      grep-invert: "@known-defect"
+    secrets: inherit
