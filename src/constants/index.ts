@@ -1,36 +1,3 @@
-export const SAUCE_DEMO_PRODUCTS = [
-	{
-		title: "Sauce Labs Backpack",
-		price: "$29.99",
-		imgId: "item-4-img-link",
-	},
-	{
-		title: "Sauce Labs Bike Light",
-		price: "$9.99",
-		imgId: "item-0-img-link",
-	},
-	{
-		title: "Sauce Labs Bolt T-Shirt",
-		price: "$15.99",
-		imgId: "item-1-img-link",
-	},
-	{
-		title: "Sauce Labs Fleece Jacket",
-		price: "$49.99",
-		imgId: "item-5-img-link",
-	},
-	{
-		title: "Sauce Labs Onesie",
-		price: "$7.99",
-		imgId: "item-2-img-link",
-	},
-	{
-		title: "Test.allTheThings() T-Shirt (Red)",
-		price: "$15.99",
-		imgId: "item-3-img-link",
-	},
-];
-
 /** Coupon MOCK data. The basket is one Backpack at $29.99. */
 export const COUPON_CODES = {
 	valid: "SAVE10",
@@ -43,9 +10,30 @@ export const COUPON_MESSAGES = {
 	invalid: "Coupon code is not valid",
 	expired: "Coupon has expired",
 	removed: "Coupon removed",
+	wrongTotal: "cart_total must be a number greater than zero",
 };
 
 export const COUPON_AMOUNTS = {
 	withoutCoupon: { tax: "$2.40", finalAmount: "$32.39" },
 	withCoupon: { discount: "-$3.00", tax: "$2.16", finalAmount: "$29.15" },
+};
+
+/** Coupon MOCK API data: the sample request and response from the brief. */
+export const COUPON_API_REQUEST = {
+	coupon_code: "SAVE10",
+	cart_total: 1500,
+	user_id: "USR001",
+};
+
+export const COUPON_API_RESPONSE = {
+	success: true,
+	coupon_code: "SAVE10",
+	discount: 150,
+	final_amount: 1350,
+};
+
+/** SAVE10 is valid in the mock until the end of 31 December 2099, UTC. */
+export const COUPON_EXPIRY = {
+	lastValidSecond: "2099-12-31T23:59:59Z",
+	firstExpiredSecond: "2100-01-01T00:00:00Z",
 };

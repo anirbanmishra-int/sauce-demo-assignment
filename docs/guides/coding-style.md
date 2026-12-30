@@ -128,6 +128,4 @@ Run the type check, lint and affected tests, then use the [code review checklist
 
 ## Older code that breaks these rules
 
-- `sauceDemo.page.ts`: XPath and `.nth()`.
-- `saucedemo.spec.ts`: titles without a number or a clear name, commented-out code.
 - `base.ts`: many thin wrappers, and a fixed `wait`.
